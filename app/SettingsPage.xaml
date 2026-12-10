@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="APP7341.SettingsPage" Title="Settings" BackgroundColor="#F1F5F9">
+    <ContentPage.Resources>
+        <Style TargetType="Label"><Setter Property="TextColor" Value="#334155" /><Setter Property="FontSize" Value="14" /></Style>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="#0F172A" /><Setter Property="PlaceholderColor" Value="#64748B" />
+            <Setter Property="FontSize" Value="14" /><Setter Property="HeightRequest" Value="44" />
+        </Style>
+    </ContentPage.Resources>
+    <Grid Padding="16,12" RowDefinitions="44,*,48,44" RowSpacing="10">
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button x:Name="SensorTab" Text="Sensor" Clicked="OnSectionClicked" CommandParameter="Sensor" />
+            <Button x:Name="WifiTab" Grid.Column="1" Text="Wi-Fi" Clicked="OnSectionClicked" CommandParameter="Wifi" BackgroundColor="#E2E8F0" TextColor="#334155" />
+            <Button x:Name="MqttTab" Grid.Column="2" Text="MQTT" Clicked="OnSectionClicked" CommandParameter="Mqtt" BackgroundColor="#E2E8F0" TextColor="#334155" />
+        </Grid>
+        <Border Grid.Row="1" Padding="12" BackgroundColor="White" Stroke="#CBD5E1" StrokeShape="RoundRectangle 12">
+            <Grid>
+                <VerticalStackLayout x:Name="SensorPanel" Spacing="10">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout><Label Text="ATIME" /><Entry x:Name="AtimeEntry" Keyboard="Numeric" /></VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1"><Label Text="ASTEP" /><Entry x:Name="AstepEntry" Keyboard="Numeric" /></VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout><Label Text="Gain" /><Picker x:Name="GainPicker" HeightRequest="44" TextColor="#0F172A" /></VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1"><Label Text="LED current (mA)" /><Entry x:Name="LedCurrentEntry" Keyboard="Numeric" /></VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" HeightRequest="44"><Label Text="Sensor LED" VerticalTextAlignment="Center" /><Switch x:Name="LedEnabledSwitch" Grid.Column="1" /></Grid>
+                    <Grid ColumnDefinitions="*,Auto" HeightRequest="44"><Label Text="Touch fill light" VerticalTextAlignment="Center" /><Switch x:Name="FillLightEnabledSwitch" Grid.Column="1" /></Grid>
+                    <Grid ColumnDefinitions="*,90" ColumnSpacing="12"><Label Text="Brightness (0–100%)" VerticalTextAlignment="Center" /><Entry x:Name="FillLightBrightnessEntry" Grid.Column="1" Keyboard="Numeric" MaxLength="3" /></Grid>
+                </VerticalStackLayout>
+                <VerticalStackLayout x:Name="WifiPanel" Spacing="12" IsVisible="False">
+                    <VerticalStackLayout><Label Text="Network (SSID)" /><Entry x:Name="WifiSsidEntry" Placeholder="Network name" /></VerticalStackLayout>
+                    <VerticalStackLayout><Label Text="Password" /><Entry x:Name="WifiPasswordEntry" Placeholder="Blank = unchanged" IsPassword="True" /></VerticalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout x:Name="MqttPanel" Spacing="12" IsVisible="False">
+                    <Grid ColumnDefinitions="*,88" ColumnSpacing="12">
+                        <VerticalStackLayout><Label Text="Host" /><Entry x:Name="MqttHostEntry" Placeholder="192.168.1.10" /></VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1"><Label Text="Port" /><Entry x:Name="MqttPortEntry" Placeholder="1883" Keyboard="Numeric" /></VerticalStackLayout>
+                    </Grid>
+                    <VerticalStackLayout><Label Text="Username" /><Entry x:Name="MqttUserEntry" Placeholder="Blank = unchanged" /></VerticalStackLayout>
+                    <VerticalStackLayout><Label Text="Password" /><Entry x:Name="MqttPasswordEntry" Placeholder="Blank = unchanged" IsPassword="True" /></VerticalStackLayout>
+                    <VerticalStackLayout><Label Text="Topic" /><Entry x:Name="MqttTopicEntry" Placeholder="spectrometer/data" /></VerticalStackLayout>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+        <Button x:Name="ApplyButton" Grid.Row="2" Text="Apply" Clicked="OnApplyClicked" />
+        <Label x:Name="ResultLabel" Grid.Row="3" Text="Connect a device to apply settings." MaxLines="2" LineBreakMode="TailTruncation" VerticalTextAlignment="Center" />
+    </Grid>
+</ContentPage>

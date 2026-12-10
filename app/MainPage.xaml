@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="APP7341.MainPage" Title="Spectrometer" BackgroundColor="#F1F5F9">
+    <ContentPage.ToolbarItems><ToolbarItem Text="Settings" Clicked="OnSettingsClicked" /></ContentPage.ToolbarItems>
+    <Grid Padding="16,12" RowDefinitions="48,44,*,88,48,Auto" RowSpacing="10">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button x:Name="ConnectButton" Text="Connect" Clicked="OnConnectClicked" />
+            <Button x:Name="AnalyzeButton" Grid.Column="1" Text="Analyze" Clicked="OnAnalyzeClicked" BackgroundColor="#7C3AED" />
+        </Grid>
+        <Label x:Name="StatusLabel" Grid.Row="1" Text="Disconnected" TextColor="#475569" MaxLines="2" VerticalTextAlignment="Center" LineBreakMode="TailTruncation" />
+        <Border Grid.Row="2" Padding="8" BackgroundColor="White" Stroke="#CBD5E1" StrokeShape="RoundRectangle 12">
+            <Grid RowDefinitions="24,*">
+                <Label Text="Channel intensity" FontAttributes="Bold" TextColor="#0F172A" />
+                <GraphicsView x:Name="SpectrumChart" Grid.Row="1" />
+            </Grid>
+        </Border>
+        <Border Grid.Row="3" Padding="12,8" BackgroundColor="#F5F3FF" Stroke="#DDD6FE" StrokeShape="RoundRectangle 12">
+            <Grid RowDefinitions="22,*">
+                <Label Text="Research classification" FontAttributes="Bold" TextColor="#6D28D9" />
+                <Label x:Name="PredictionLabel" Grid.Row="1" Text="Waiting for spectrum" TextColor="#475569" MaxLines="2" LineBreakMode="TailTruncation" VerticalTextAlignment="Center" />
+            </Grid>
+        </Border>
+        <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button x:Name="SaveSpectrumButton" Text="Save" Clicked="OnSaveSpectrumClicked" BackgroundColor="#0F766E" />
+            <Button Grid.Column="1" Text="History" Clicked="OnHistoryClicked" BackgroundColor="#334155" />
+        </Grid>
+        <Label x:Name="SaveResultLabel" Grid.Row="5" IsVisible="False" MaxLines="2" TextColor="#64748B" LineBreakMode="TailTruncation" />
+    </Grid>
+</ContentPage>

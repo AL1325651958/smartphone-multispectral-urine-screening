@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="APP7341.HistoryPage" Title="History" BackgroundColor="#F1F5F9">
+    <ContentPage.ToolbarItems><ToolbarItem Text="Import" Clicked="OnImportClicked" /><ToolbarItem Text="Export" Clicked="OnExportClicked" /></ContentPage.ToolbarItems>
+    <Grid Padding="16,12" RowDefinitions="*,48" RowSpacing="10">
+        <Border x:Name="RecordCard" Padding="12" BackgroundColor="White" Stroke="#CBD5E1" StrokeShape="RoundRectangle 12" IsVisible="False">
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,44" RowSpacing="8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Text="{Binding Number}" FontSize="20" FontAttributes="Bold" TextColor="#0F172A" MaxLines="1" LineBreakMode="TailTruncation" />
+                    <Label Grid.Column="1" Text="{Binding UploadStatusText}" TextColor="{Binding UploadStatusColor}" VerticalTextAlignment="Center" />
+                </Grid>
+                <Label Grid.Row="1" Text="{Binding SavedAtText}" TextColor="#64748B" />
+                <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="10"><Label Text="Temperature" TextColor="#475569" /><Label Grid.Column="1" Text="{Binding TemperatureText}" TextColor="#334155" /></Grid>
+                <Label Grid.Row="3" Text="{Binding PredictionText}" TextColor="#6D28D9" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation" />
+                <Grid Grid.Row="4" RowDefinitions="*,Auto"><GraphicsView x:Name="RecordChart" /><Label Grid.Row="1" Text="{Binding RemarkText}" TextColor="#475569" MaxLines="2" LineBreakMode="TailTruncation" /></Grid>
+                <Button Grid.Row="5" Text="Delete" Clicked="OnDeleteClicked" BackgroundColor="#FEE2E2" TextColor="#B91C1C" />
+            </Grid>
+        </Border>
+        <VerticalStackLayout x:Name="EmptyState" HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+            <Label Text="No records" FontSize="20" FontAttributes="Bold" TextColor="#334155" />
+            <Label x:Name="EmptyStateDetail" IsVisible="False" MaxLines="3" TextColor="#64748B" />
+        </VerticalStackLayout>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,*" ColumnSpacing="12">
+            <Button x:Name="PreviousButton" Text="Previous" Clicked="OnPreviousClicked" />
+            <Label x:Name="PageLabel" Grid.Column="1" Text="0 / 0" VerticalTextAlignment="Center" TextColor="#334155" />
+            <Button x:Name="NextButton" Grid.Column="2" Text="Next" Clicked="OnNextClicked" />
+        </Grid>
+    </Grid>
+</ContentPage>

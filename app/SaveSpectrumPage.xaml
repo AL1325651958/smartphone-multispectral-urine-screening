@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="APP7341.SaveSpectrumPage" Title="Save spectrum" BackgroundColor="#F1F5F9">
+    <Grid Padding="16,12" RowDefinitions="Auto,*,Auto,48" RowSpacing="10">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <VerticalStackLayout Spacing="2"><Label Text="Sample ID *" TextColor="#334155" /><Entry x:Name="NumberEntry" Placeholder="Required" ReturnType="Next" TextColor="#0F172A" PlaceholderColor="#64748B" /></VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" Spacing="2"><Label Text="Temperature (°C)" TextColor="#334155" /><Entry x:Name="TemperatureEntry" Placeholder="Optional" Keyboard="Numeric" ReturnType="Next" TextColor="#0F172A" PlaceholderColor="#64748B" /></VerticalStackLayout>
+        </Grid>
+        <Border Grid.Row="1" Padding="12" BackgroundColor="White" Stroke="#CBD5E1" StrokeShape="RoundRectangle 12">
+            <Grid RowDefinitions="24,*"><Label Text="Notes" TextColor="#334155" /><Editor x:Name="RemarkEditor" Grid.Row="1" Placeholder="Optional" AutoSize="Disabled" TextColor="#0F172A" PlaceholderColor="#64748B" /></Grid>
+        </Border>
+        <Label x:Name="ErrorLabel" Grid.Row="2" TextColor="#B91C1C" IsVisible="False" MaxLines="2" LineBreakMode="TailTruncation" />
+        <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Text="Cancel" Clicked="OnCancelClicked" BackgroundColor="#E2E8F0" TextColor="#334155" />
+            <Button x:Name="SaveButton" Grid.Column="1" Text="Save &amp; upload" Clicked="OnSaveClicked" BackgroundColor="#0F766E" />
+        </Grid>
+    </Grid>
+</ContentPage>

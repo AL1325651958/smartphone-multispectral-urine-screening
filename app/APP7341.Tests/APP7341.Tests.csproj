@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Models\ClassificationEnsembleModel.cs" Link="Models\ClassificationEnsembleModel.cs" />
+    <Compile Include="..\Ble\SpectrumSample.cs" Link="Ble\SpectrumSample.cs" />
+    <None Include="..\Resources\Raw\UrinaryClassificationEnsemble.json" Link="ModelData\UrinaryClassificationEnsemble.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="ModelData\ensemble_parity_cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="..\Ble\BleProtocol.cs" Link="Ble\BleProtocol.cs" />
+    <Compile Include="..\Ble\DeviceParameterSnapshot.cs" Link="Ble\DeviceParameterSnapshot.cs" />
+    <Compile Include="..\Ble\SettingsParameterDefaults.cs" Link="Ble\SettingsParameterDefaults.cs" />
+    <Compile Include="..\Charts\SpectrumChartMath.cs" Link="Charts\SpectrumChartMath.cs" />
+    <Compile Include="..\Records\SpectrumRecord.cs" Link="Records\SpectrumRecord.cs" />
+    <Compile Include="..\Records\SpectrumRecordFactory.cs" Link="Records\SpectrumRecordFactory.cs" />
+    <Compile Include="..\Records\SpectrumRecordExporter.cs" Link="Records\SpectrumRecordExporter.cs" />
+    <Compile Include="..\Records\ISpectrumPublisher.cs" Link="Records\ISpectrumPublisher.cs" />
+    <Compile Include="..\Records\ISpectrumRecordStore.cs" Link="Records\ISpectrumRecordStore.cs" />
+    <Compile Include="..\Records\SpectrumRecordJson.cs" Link="Records\SpectrumRecordJson.cs" />
+    <Compile Include="..\Records\SpectrumRecordService.cs" Link="Records\SpectrumRecordService.cs" />
+    <Compile Include="..\Records\SpectrumRecordStore.cs" Link="Records\SpectrumRecordStore.cs" />
+  </ItemGroup>
+
+</Project>
