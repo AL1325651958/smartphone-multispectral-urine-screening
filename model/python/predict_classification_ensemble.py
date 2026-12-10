@@ -7,7 +7,7 @@ from predict_local_f1 import infer
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model',type=Path,default=Path(__file__).resolve().parents[1]/'模型/classification_ensemble_model.pkl')
+    parser.add_argument('--model',type=Path,default=Path(__file__).resolve().parents[1] / 'classification_ensemble_model.pkl')
     parser.add_argument('--input',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
